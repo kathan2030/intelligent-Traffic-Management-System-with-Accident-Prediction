@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accident Prediction - Intelligent Traffic Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-road icon"></i>
+                <h2>Traffic AI</h2>
+                <p>Smart System</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="prediction.html" class="menu-item active">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Accident Prediction</span>
+                </a>
+                <a href="traffic.html" class="menu-item">
+                    <i class="fas fa-car"></i>
+                    <span>Traffic Monitoring</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <a href="dashboard.html" class="navbar-brand">
+                    <i class="fas fa-road icon"></i>
+                    <h1>Intelligent Traffic Management System</h1>
+                </a>
+                <div class="navbar-actions">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span class="user-name" id="displayUsername">Admin</span>
+                        <span class="user-role" id="displayRole">Admin</span>
+                    </div>
+                    <a href="login.html" class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Prediction Content -->
+            <div class="dashboard-content">
+                <h2 class="page-title">AI Accident Prediction</h2>
+
+                <!-- Prediction Form Card -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h3><i class="fas fa-robot me-2"></i>AI-Powered Risk Analysis</h3>
+                    </div>
+                    <div class="content-card-body">
+                        <form id="predictionForm" class="prediction-form">
+                            <!-- Location Field -->
+                            <div class="form-group">
+                                <label for="location">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Location
+                                </label>
+                                <div class="input-group">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" class="form-control" id="location" 
+                                           placeholder="Enter location (e.g., Main Street, Highway 101)" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Time Field -->
+                            <div class="form-group">
+                                <label for="time">
+                                    <i class="fas fa-clock me-2"></i>Time
+                                </label>
+                                <div class="input-group">
+                                    <i class="fas fa-clock"></i>
+                                    <input type="time" class="form-control" id="time" required>
+                                </div>
+                            </div>
+                            
+                            <!-- Traffic Level -->
+                            <div class="form-group">
+                                <label for="trafficLevel">
+                                    <i class="fas fa-car me-2"></i>Traffic Level
+                                </label>
+                                <div class="input-group">
+                                    <i class="fas fa-car"></i>
+                                    <select class="form-select" id="trafficLevel" required>
+                                        <option value="">Select Traffic Level</option>
+                                        <option value="low">🟢 Low</option>
+                                        <option value="medium">🟡 Medium</option>
+                                        <option value="high">🔴 High</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Weather Conditions -->
+                            <div class="form-group">
+                                <label for="weather">
+                                    <i class="fas fa-cloud me-2"></i>Weather Conditions
+                                </label>
+                                <div class="input-group">
+                                    <i class="fas fa-cloud"></i>
+                                    <select class="form-select" id="weather" required>
+                                        <option value="">Select Weather</option>
+                                        <option value="clear">☀️ Clear</option>
+                                        <option value="cloudy">☁️ Cloudy</option>
+                                        <option value="rainy">🌧️ Rainy</option>
+                                        <option value="foggy">🌫️ Foggy</option>
+                                        <option value="stormy">⛈️ Stormy</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Predict Button -->
+                            <button type="submit" class="btn btn-primary w-100 py-3" id="predictBtn">
+                                <i class="fas fa-brain me-2"></i>Analyze Risk with AI
+                            </button>
+                        </form>
+
+                        <!-- Prediction Result -->
+                        <div id="predictionResult" class="prediction-result">
+                            <i class="fas fa-exclamation-triangle icon"></i>
+                            <div class="risk-percentage" id="riskPercentage">0%</div>
+                            <h4 id="resultTitle">Risk Level</h4>
+                            <p id="resultDescription">Prediction result will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="content-card mt-4">
+                    <div class="content-card-header">
+                        <h3><i class="fas fa-info-circle me-2"></i>How AI Prediction Works</h3>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <i class="fas fa-map-pin"></i>
+                                <h5>1. Location Data</h5>
+                                <p>Analyze historical accident data for the specified area</p>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-clock"></i>
+                                <h5>2. Time Analysis</h5>
+                                <p>Consider rush hours, night driving, and time patterns</p>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-car"></i>
+                                <h5>3. Traffic Volume</h5>
+                                <p>Evaluate current traffic density and flow</p>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-brain"></i>
+                                <h5>4. AI Processing</h5>
+                                <p>Machine learning model calculates risk score</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Factors Info -->
+                <div class="content-card mt-4">
+                    <div class="content-card-header">
+                        <h3><i class="fas fa-exclamation-triangle me-2"></i>Risk Factor Analysis</h3>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h6><i class="fas fa-plus-circle me-2 text-danger"></i>High Risk Factors:</h6>
+                                <ul class="text-muted">
+                                    <li>High traffic + Night time = +40% risk</li>
+                                    <li>Rainy/Foggy weather = +35% risk</li>
+                                    <li>Rush hours (7-9 AM, 5-7 PM) = +25% risk</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h6><i class="fas fa-minus-circle me-2 text-success"></i>Low Risk Factors:</h6>
+                                <ul class="text-muted">
+                                    <li>Low traffic + Day time = -30% risk</li>
+                                    <li>Clear weather = -20% risk</li>
+                                    <li>Off-peak hours = -15% risk</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p><i class="fas fa-brain me-2"></i>Analyzing Risk Factors...</p>
+            <p style="font-size: 12px; opacity: 0.8;">AI is processing your request</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+

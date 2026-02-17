@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Intelligent Traffic Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-road icon"></i>
+                <h2>Traffic AI</h2>
+                <p>Smart System</p>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="prediction.html" class="menu-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Accident Prediction</span>
+                </a>
+                <a href="traffic.html" class="menu-item">
+                    <i class="fas fa-car"></i>
+                    <span>Traffic Monitoring</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <a href="dashboard.html" class="navbar-brand">
+                    <i class="fas fa-road icon"></i>
+                    <h1>Intelligent Traffic Management System</h1>
+                </a>
+                <div class="navbar-actions">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span class="user-name" id="displayUsername">Admin</span>
+                        <span class="user-role" id="displayRole">Admin</span>
+                    </div>
+                    <a href="login.html" class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h2><i class="fas fa-hand-sparkles me-2"></i>Welcome back, <span id="welcomeName">Admin</span>!</h2>
+                    <p>AI-Powered Traffic Management Dashboard - Real-time monitoring and accident prediction</p>
+                    <div class="date-display">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="currentDate"></span> | 
+                        <i class="fas fa-clock ms-2 me-1"></i>
+                        <span id="currentTime"></span>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <i class="fas fa-car-crash icon"></i>
+                        <h3>Total Accidents</h3>
+                        <div class="number" id="totalAccidents">247</div>
+                        <p>Reported this month</p>
+                    </div>
+                    <div class="stat-card warning">
+                        <i class="fas fa-exclamation-circle icon"></i>
+                        <h3>High Risk Areas</h3>
+                        <div class="number" id="highRiskAreas">12</div>
+                        <p>Zones requiring attention</p>
+                    </div>
+                    <div class="stat-card success">
+                        <i class="fas fa-check-circle icon"></i>
+                        <h3>Traffic Status</h3>
+                        <div class="number" id="trafficStatus">Normal</div>
+                        <p>Current flow status</p>
+                    </div>
+                    <div class="stat-card danger">
+                        <i class="fas fa-chart-line icon"></i>
+                        <h3>Predictions Today</h3>
+                        <div class="number" id="predictionsToday">89</div>
+                        <p>AI predictions made</p>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="chart-section">
+                    <!-- Bar Chart - Accidents by Area -->
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3><i class="fas fa-chart-bar me-2"></i>Accidents by Area</h3>
+                            <button class="btn btn-sm btn-primary" onclick="refreshCharts()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="chart-card-body">
+                            <canvas id="accidentsByAreaChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Line Chart - Accident Trend -->
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3><i class="fas fa-chart-line me-2"></i>Accident Trend (7 Days)</h3>
+                            <button class="btn btn-sm btn-primary" onclick="refreshCharts()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="chart-card-body">
+                            <canvas id="accidentTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h3><i class="fas fa-bolt me-2"></i>Quick Actions</h3>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="quick-actions">
+                            <a href="prediction.html" class="quick-action-btn">
+                                <i class="fas fa-search-location"></i>
+                                Predict Accident Risk
+                            </a>
+                            <a href="traffic.html" class="quick-action-btn">
+                                <i class="fas fa-list-alt"></i>
+                                View Traffic Data
+                            </a>
+                            <button class="quick-action-btn" onclick="refreshDashboard()">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh Data
+                            </button>
+                            <button class="quick-action-btn" onclick="showSystemStatus()">
+                                <i class="fas fa-server"></i>
+                                System Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
+
